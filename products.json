@@ -5,6 +5,7 @@
     "tagline": "منتجات مختارة، توصيل لكل محافظات مصر",
     "whatsapp": "201038842811",
     "whatsapp_display": "0103 884 2811",
+    "chat_url": "https://mutjar-chat-frhh.onrender.com",
     "currency": "ج.م",
     "hero": {
       "eyebrow": "توصيل لكل محافظات مصر",
@@ -28,8 +29,14 @@
       }
     ],
     "shipping": [
-      { "label": "القاهرة والجيزة", "price": 60 },
-      { "label": "باقي المحافظات", "price": 75 }
+      {
+        "label": "القاهرة والجيزة",
+        "price": 60
+      },
+      {
+        "label": "باقي المحافظات",
+        "price": 75
+      }
     ],
     "shipping_note": "الشحن بيتحسب مرة واحدة على الطلب، مش على كل منتج.",
     "payment_lines": [
