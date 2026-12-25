@@ -58,6 +58,32 @@
     if (el) el.textContent = value == null ? '' : value;
   }
 
+  function chatUrl() {
+    return String((data.store && data.store.chat_url) || '');
+  }
+
+  function chatLinkHTML(cls, style) {
+    return '<a class="btn ' + cls + ' chat-cta" href="' + esc(chatUrl()) + '" target="_blank" rel="noopener"' +
+      (style ? ' style="' + style + '"' : '') + '>' + ICON.chat + '<span>اسأل عن المنتج</span></a>';
+  }
+
+  /* Customer chat button: one on the home page, one on every product page, one in the footer. */
+  function mountChat() {
+    if (!chatUrl()) return;
+    var hero = document.querySelector('.hero-actions');
+    if (hero && !hero.querySelector('.chat-cta')) {
+      hero.insertAdjacentHTML('beforeend', chatLinkHTML('btn-ghost'));
+    }
+    var panel = document.querySelector('.cta-panel');
+    if (panel && !panel.querySelector('.chat-cta')) {
+      panel.insertAdjacentHTML('beforeend', chatLinkHTML('btn-ghost btn-block', 'margin-top:10px'));
+    }
+    var contact = document.querySelector('.footer-contact');
+    if (contact && !contact.querySelector('.chat-cta')) {
+      contact.insertAdjacentHTML('beforeend', chatLinkHTML('btn-ghost', 'min-height:42px;padding:8px 16px'));
+    }
+  }
+
   /* ---------------- shared chrome ---------------- */
 
   function renderChrome() {
@@ -106,6 +132,8 @@
         return '<details class="q"><summary>' + esc(item.q) + '</summary><div class="a">' + esc(item.a) + '</div></details>';
       }).join('');
     }
+
+    mountChat();
   }
 
   /* ---------------- cards ---------------- */
@@ -209,6 +237,8 @@
           '<p style="margin-top:10px;color:#565d68">يمكن اللينك قديم أو المنتج اتشال من المتجر.</p>' +
           '<a class="btn btn-primary" style="margin-top:16px" href="./#products">شوف كل المنتجات</a></div>';
       }
+      var bar = document.querySelector('.sticky-bar');
+      if (bar) bar.style.display = 'none';
       renderChrome();
       return;
     }
