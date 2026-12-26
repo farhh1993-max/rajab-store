@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المنتج — المتجر</title>
+<meta name="description" content="تفاصيل المنتج والسعر والشحن، والطلب على واتساب.">
+<meta name="theme-color" content="#f7f5f1">
+<script>
+/* Resolve the site root so the same markup works at /p/<id>/ and on the 404 page. */
+(function () {
+  var p = location.pathname;
+  var root = /\/p\/[^\/]+\/(index\.html)?$/.test(p)
+    ? p.replace(/p\/[^\/]+\/(index\.html)?$/, '')
+    : p.replace(/[^\/]*$/, '');
+  document.write('<base href="' + root + '">');
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e6b5a'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body data-page="product">
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./">
+      <span class="brand-mark" id="brand-mark">م</span>
+      <span id="brand-name">المتجر</span>
+    </a>
+    <nav class="nav">
+      <a href="./#products">المنتجات</a>
+      <a href="./#why">ليه تشتري مننا</a>
+      <a href="./#shipping">الشحن والدفع</a>
+      <a href="./#faq">أسئلة شائعة</a>
+    </nav>
+    <a class="header-wa" id="header-wa" href="#" target="_blank" rel="noopener">
+      <span>اطلب على واتساب</span>
+    </a>
+  </div>
+</header>
+
+<main class="pdp">
+  <div class="wrap">
+    <a class="back-link" href="./#products">
+      <span aria-hidden="true">→</span>
+      <span>كل المنتجات</span>
+    </a>
+
+    <div class="pdp-grid">
+      <div class="gallery">
+        <div class="gallery-main">
+          <img id="p-img" src="" alt="" width="800" height="800">
+        </div>
+        <div class="thumbs" id="p-thumbs"></div>
+      </div>
+
+      <div class="pdp-info">
+        <span class="card-cat" id="p-cat"></span>
+        <h1 id="p-name">—</h1>
+        <p class="pdp-short" id="p-short"></p>
+
+        <div class="pdp-price">
+          <span class="price" id="p-price">—</span>
+          <span class="compare" id="p-compare" hidden></span>
+        </div>
+        <p class="ship-line" id="p-ship"></p>
+
+        <div class="pdp-actions">
+          <a class="btn btn-primary" id="p-wa" href="#" target="_blank" rel="noopener">اطلب على واتساب</a>
+          <a class="btn btn-ghost" href="./#products">شوف باقي المنتجات</a>
+        </div>
+
+        <ul class="benefit-list" id="p-benefits"></ul>
+      </div>
+    </div>
+
+    <div class="pdp-block">
+      <h2>التفاصيل</h2>
+      <p id="p-long"></p>
+    </div>
+
+    <div class="pdp-block" id="specs-block">
+      <h2>المواصفات</h2>
+      <div class="panel">
+        <table class="ship-table" id="p-specs"></table>
+      </div>
+    </div>
+
+    <div class="pdp-block">
+      <h2>الشحن والدفع</h2>
+      <div class="ship-grid">
+        <div class="panel">
+          <h3 id="ship-title" style="font-size:17px;margin-bottom:8px">الشحن</h3>
+          <table class="ship-table" id="ship-table"></table>
+          <p class="note" id="ship-note"></p>
+        </div>
+        <div class="panel">
+          <h3 id="pay-title" style="font-size:17px;margin-bottom:8px">الدفع</h3>
+          <ul class="pay-list" id="pay-list"></ul>
+          <p class="note" id="exchange-note" hidden></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pdp-block">
+      <h2>أسئلة شائعة</h2>
+      <div class="faq" id="faq-list"></div>
+    </div>
+
+    <div class="cta-panel">
+      <h2>جاهز تطلب؟</h2>
+      <p id="cta-line">ابعتلنا على واتساب وإحنا نأكدلك الطلب والشحن.</p>
+      <a class="btn" id="p-wa-2" href="#" target="_blank" rel="noopener">اطلب على واتساب</a>
+    </div>
+
+    <div class="pdp-block" id="related-block">
+      <h2>منتجات تانية</h2>
+      <div class="grid" id="related"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand">
+        <span class="brand-mark" id="footer-mark">م</span>
+        <span id="footer-name">المتجر</span>
+      </div>
+      <p class="copyright" id="footer-note" style="margin-top:8px"></p>
+    </div>
+    <div class="footer-contact">
+      <span>للطلب والاستفسار:</span>
+      <a id="footer-phone" href="#">—</a>
+      <a class="btn btn-ghost" id="footer-wa" href="#" target="_blank" rel="noopener" style="min-height:42px;padding:8px 16px">واتساب</a>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-bar">
+  <span class="price" id="sticky-price">—</span>
+  <a class="btn btn-primary" id="sticky-wa" href="#" target="_blank" rel="noopener">اطلب على واتساب</a>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
