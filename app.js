@@ -44,9 +44,12 @@
   }
 
   function orderMessage(p) {
-    return 'مرحبًا ' + data.store.name + '، عايز أطلب: ' + p.name + ' (' + money(p.price) + ').\n' +
-      'الشحن: ' + shippingSummary() + '.\n' +
-      'ممكن تبعتلي بيانات التحويل وطريقة الشحن؟';
+    var lines = [
+      'مرحبًا ' + data.store.name + '، عايز أطلب: ' + p.name + ' (' + money(p.price) + ').',
+      'الشحن: ' + shippingSummary() + '.'
+    ];
+    lines.push(p.order_note ? p.order_note : 'ممكن تبعتلي بيانات التحويل وطريقة الشحن؟');
+    return lines.join('\n');
   }
 
   function genericMessage() {
@@ -224,6 +227,45 @@
     return q || null;
   }
 
+  /* product-page overrides: specs, payment, shipping note, exchange, faq */
+  function applyProductOverrides(p) {
+    /* per-product overrides: specs, payment, shipping note, exchange, faq */
+    var specs = $('p-specs');
+    if (specs && p.specs && p.specs.length) {
+      specs.innerHTML = p.specs.map(function (s) {
+        return '<tr><td>' + esc(s.label) + '</td><td>' + esc(s.value) + '</td></tr>';
+      }).join('');
+    } else {
+      var specsBlock = $('specs-block');
+      if (specsBlock) specsBlock.style.display = 'none';
+    }
+
+    var payList = $('pay-list');
+    if (payList && p.payment_lines && p.payment_lines.length) {
+      payList.innerHTML = p.payment_lines.map(function (line) {
+        return '<li>' + ICON.check + '<span>' + esc(line) + '</span></li>';
+      }).join('');
+    }
+
+    if (p.shipping_note) setText('ship-note', p.shipping_note);
+
+    var exchange = $('exchange-note');
+    if (exchange && p.exchange_note) {
+      exchange.textContent = p.exchange_note;
+      exchange.hidden = false;
+      setText('pay-title', 'الدفع والاستبدال');
+    }
+
+    if (p.faq && p.faq.length) {
+      var pfaq = $('faq-list');
+      if (pfaq) {
+        pfaq.innerHTML = p.faq.map(function (item) {
+          return '<details class="q"><summary>' + esc(item.q) + '</summary><div class="a">' + esc(item.a) + '</div></details>';
+        }).join('');
+      }
+    }
+  }
+
   function renderProduct() {
     var id = currentId();
     var p = (data.products || []).filter(function (x) { return x.id === id; })[0];
@@ -333,6 +375,7 @@
     }
 
     renderChrome();
+    applyProductOverrides(p);
   }
 
   /* ---------------- boot ---------------- */
